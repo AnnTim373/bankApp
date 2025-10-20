@@ -2,8 +2,10 @@ package ru.yandex.practicum.service;
 
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.client.RestClient;
 
+@Slf4j
 @RequiredArgsConstructor
 public class ClientService {
 
@@ -19,6 +21,7 @@ public class ClientService {
     public <T> T get(String resourceAlias, String endpoint, Class<T> returnType) {
         String accessToken = tokenService.get();
         endpoint = gateway + resourceAlias + endpoint;
+        log.info("Getting {}", endpoint);
         return restClient.get()
                 .uri(endpoint)
                 .header("Authorization", "Bearer " + accessToken)
@@ -28,7 +31,8 @@ public class ClientService {
 
     public <T> T post(String resourceAlias, String endpoint, Class<T> type) {
         String accessToken = tokenService.get();
-        endpoint = gateway + resourceAlias + endpoint; //gateway + resourceAlias + endpoint;
+        endpoint = gateway + resourceAlias + endpoint;
+        log.info("Posting {}", endpoint);
         return restClient.post()
                 .uri(endpoint)
                 .header("Authorization", "Bearer " + accessToken)
@@ -39,6 +43,7 @@ public class ClientService {
     public <T> T postWithBody(String resourceAlias, String endpoint, Object body, Class<T> returnType) {
         String accessToken = tokenService.get();
         endpoint = gateway + resourceAlias + endpoint;
+        log.info("Posting with body {}", endpoint);
         return restClient.post()
                 .uri(endpoint)
                 .header("Authorization", "Bearer " + accessToken)

@@ -6,7 +6,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.oauth2.client.OAuth2AuthorizedClientManager;
 import ru.yandex.practicum.service.ClientService;
-import ru.yandex.practicum.service.TokenService;
 
 @Configuration
 public class ClientConfiguration {
@@ -29,4 +28,5 @@ public class ClientConfiguration {
     ClientService clientService() {
         return new ClientService(gateway, tokenService());
     }
+
 }
