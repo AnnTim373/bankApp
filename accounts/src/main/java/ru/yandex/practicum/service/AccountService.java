@@ -5,13 +5,13 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.yandex.practicum.client.BlockerClient;
-import ru.yandex.practicum.client.NotificationClient;
 import ru.yandex.practicum.dto.AccountDto;
 import ru.yandex.practicum.dto.CashDto;
 import ru.yandex.practicum.dto.NotificationDTO;
 import ru.yandex.practicum.dto.TransferDto;
 import ru.yandex.practicum.entity.Account;
 import ru.yandex.practicum.error.exception.IncorrectRequestException;
+import ru.yandex.practicum.kafka.producer.NotificationProducer;
 import ru.yandex.practicum.mapper.AccountMapper;
 import ru.yandex.practicum.model.CashOperation;
 import ru.yandex.practicum.model.Currency;
@@ -32,7 +32,7 @@ public class AccountService {
     private final UserService userService;
 
     private final BlockerClient blockerClient;
-    private final NotificationClient notificationClient;
+    private final NotificationProducer notificationProducer;
 
     public List<AccountDto> getByUserId(long userId) {
         log.info("getAccountsByUserId {}", userId);
@@ -137,8 +137,8 @@ public class AccountService {
         newBalance = toAccount.getValue() + transferDto.getToValue();
         toAccount.setValue(newBalance);
         accountRepository.save(toAccount);
-        notificationClient.notify(buildTransferNotification(transferDto.getLogin()));
-        notificationClient.notify(buildTransferNotification(transferDto.getToLogin()));
+        notificationProducer.notify(buildTransferNotification(transferDto.getLogin()));
+        notificationProducer.notify(buildTransferNotification(transferDto.getToLogin()));
         log.info("Successfully updated toAccount balance for toUserId={}, currency={}, new balance={}",
                 toUserId, transferDto.getToCurrency(), newBalance);
     }
@@ -185,7 +185,7 @@ public class AccountService {
             account.setValue(account.getValue() + cashDto.getValue());
         }
         account = accountRepository.save(account);
-        notificationClient.notify(buildCashNotification(cashDto.getLogin(), cashDto));
+        notificationProducer.notify(buildCashNotification(cashDto.getLogin(), cashDto));
         log.info("Successfully cash account: {}", account);
     }
 

@@ -18,8 +18,6 @@ spring:
               - uri: ${TRANSFER_URI}
             cash:
               - uri: ${CASH_URI}
-            notification:
-              - uri: ${NOTIFICATION_URI}
     gateway:
       mvc:
         routes:

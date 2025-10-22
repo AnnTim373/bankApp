@@ -14,7 +14,7 @@ public class EmailSender {
     public void sendEmail(String to, String text) {
         SimpleMailMessage message = new SimpleMailMessage();
         message.setTo(to);
-        message.setSubject("Оповещение о банковской операции");
+        message.setSubject("Оповещение от банка");
         message.setText(text);
         emailSender.send(message);
     }

@@ -10,11 +10,11 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import ru.yandex.practicum.client.AccountClient;
-import ru.yandex.practicum.client.NotificationClient;
 import ru.yandex.practicum.dto.NewUserDto;
 import ru.yandex.practicum.dto.NotificationDTO;
 import ru.yandex.practicum.dto.UserFullDto;
 import ru.yandex.practicum.error.exception.IncorrectRequestException;
+import ru.yandex.practicum.kafka.producer.NotificationProducer;
 
 import java.security.Principal;
 import java.time.LocalDate;
@@ -26,7 +26,7 @@ public class AccountServiceController {
 
     private final AccountClient accountClient;
     private final PasswordEncoder passwordEncoder;
-    private final NotificationClient notificationClient;
+    private final NotificationProducer notificationProducer;
 
     @GetMapping("/signup")
     public String getSignUp() {
@@ -40,7 +40,7 @@ public class AccountServiceController {
                          @RequestParam String name,
                          @RequestParam String birthdate) {
         if (!password.equals(confirm_password)) {
-            notificationClient.notify(
+            notificationProducer.notify(
                     NotificationDTO.builder()
                             .email(login)
                             .message("Password does not match password confirmation")
@@ -78,11 +78,11 @@ public class AccountServiceController {
                                    @RequestParam String confirm_password,
                                    Principal principal) {
         if (!login.equals(principal.getName())) {
-            notificationClient.notify(NotificationDTO.builder().email(login).message("").build());
+            notificationProducer.notify(NotificationDTO.builder().email(login).message("").build());
             throw new IncorrectRequestException("Not current user login");
         }
         if (!password.equals(confirm_password)) {
-            notificationClient.notify(
+            notificationProducer.notify(
                     NotificationDTO.builder()
                             .email(login)
                             .message("Password does not match password confirmation")
@@ -91,7 +91,7 @@ public class AccountServiceController {
             throw new IncorrectRequestException("Wrong password confirmation");
         }
         if (!accountClient.updateUserPassword(login, password)) {
-            notificationClient.notify(
+            notificationProducer.notify(
                     NotificationDTO.builder()
                             .email(login)
                             .message("Error while changing password")
@@ -109,7 +109,7 @@ public class AccountServiceController {
                              @RequestParam(required = false) String account,
                              Principal principal) {
         if (!login.equals(principal.getName())) {
-            notificationClient.notify(
+            notificationProducer.notify(
                     NotificationDTO.builder()
                             .email(login)
                             .message("Login does not match current authorized user")
@@ -118,7 +118,7 @@ public class AccountServiceController {
             throw new IncorrectRequestException("Not current user login");
         }
         if (!accountClient.updateUser(login, name, birthdate)) {
-            notificationClient.notify(
+            notificationProducer.notify(
                     NotificationDTO.builder()
                             .email(login)
                             .message("Error while updating user info")
@@ -127,7 +127,7 @@ public class AccountServiceController {
             System.out.println("updateUserError");
         }
         if (!accountClient.changeAccount(login, account)) {
-            notificationClient.notify(
+            notificationProducer.notify(
                     NotificationDTO.builder()
                             .email(login)
                             .message("Error while changing account info")
