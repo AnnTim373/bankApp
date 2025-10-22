@@ -18,7 +18,7 @@ public class NotificationClient {
     private String resourceAlias;
 
     public void notify(NotificationDTO notificationDTO) {
-        String endpoint = "/send";
+        String endpoint = "/notify";
         clientService.postWithBody(resourceAlias, endpoint, notificationDTO, Void.class);
     }
 

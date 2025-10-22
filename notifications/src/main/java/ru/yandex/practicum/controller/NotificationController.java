@@ -15,7 +15,7 @@ public class NotificationController {
 
     private final NotificationService notificationService;
 
-    @PostMapping("/send")
+    @PostMapping("/notify")
     public void notify(@RequestBody NotificationDTO notificationDTO) {
         notificationService.sendNotification(notificationDTO);
     }
