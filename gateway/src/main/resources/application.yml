@@ -10,8 +10,6 @@ spring:
           instances:
             accounts:
               - uri: ${ACCOUNTS_URI}
-            exchange-generator:
-              - uri: ${EXCHANGE_GENERATOR_URI}
             exchange:
               - uri: ${EXCHANGE_URI}
             transfer:
