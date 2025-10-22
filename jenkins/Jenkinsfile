@@ -291,7 +291,7 @@ pipeline {
                   --set ingress.hosts[0].paths[0].pathType="ImplementationSpecific"
 
                 helm upgrade --install exchange-generator my-bankapp/charts/exchange-generator \\
-                  --namespace test --create-namespace \\
+                  --namespace prod --create-namespace \\
                   --set image.repository=${DOCKER_REGISTRY}/exchange-generator \\
                   --set image.tag=${IMAGE_TAG} \\
                   --set ingress.enabled=true \\
