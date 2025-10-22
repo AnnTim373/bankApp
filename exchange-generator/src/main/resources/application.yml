@@ -6,3 +6,11 @@ spring:
     name: bankapp-exchange-generator
   config:
     import: configserver:${CONFIG_SERVER}
+  kafka:
+    producer:
+      bootstrap-servers: ${KAFKA_SERVER} #localhost:9092
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+topic:
+  rates: rates
