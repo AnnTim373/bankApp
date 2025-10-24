@@ -1,5 +1,6 @@
 package ru.yandex.practicum.api;
 
+import io.micrometer.core.instrument.MeterRegistry;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -27,6 +28,7 @@ public class AccountServiceController {
     private final AccountClient accountClient;
     private final PasswordEncoder passwordEncoder;
     private final NotificationProducer notificationProducer;
+    private final MeterRegistry meterRegistry;
 
     @GetMapping("/signup")
     public String getSignUp() {
@@ -109,6 +111,7 @@ public class AccountServiceController {
                              @RequestParam(required = false) String account,
                              Principal principal) {
         if (!login.equals(principal.getName())) {
+            wrongLoginMeter(login);
             notificationProducer.notify(
                     NotificationDTO.builder()
                             .email(login)
@@ -137,4 +140,10 @@ public class AccountServiceController {
         }
         return "redirect:/main";
     }
+
+    private void wrongLoginMeter(String login) {
+        meterRegistry.counter("wrong_login_total").increment();
+        meterRegistry.counter("wrong_login", "login", login).increment();
+    }
+
 }

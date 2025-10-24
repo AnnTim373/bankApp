@@ -204,3 +204,8 @@ zipkin:
   storage:
     type: mem
   replicaCount: 1
+
+prometheus:
+  namespaceOverride: monitoring
+  crds:
+    create: true
