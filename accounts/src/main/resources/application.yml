@@ -35,8 +35,17 @@ management:
     health:
       probes:
         enabled: true
+  zipkin:
+    tracing:
+      endpoint: ${MANAGEMENT_ZIPKIN_TRACING_ENDPOINT} # Эндпойнт Zipkin для приема спанов
+  tracing:
+    sampling:
+      probability: 1 # Сэмплируем все запросы
 
 resource:
   alias:
     blocker: /blocker
     notification: /notification
+
+logging:
+  config: classpath:log4j2-spring.xml
