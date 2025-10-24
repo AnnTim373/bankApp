@@ -46,3 +46,6 @@ management:
 resource:
   alias:
     accounts: /accounts
+
+logging:
+  config: classpath:log4j2-spring.xml

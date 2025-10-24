@@ -46,3 +46,6 @@ resource:
   alias:
     blocker: /blocker
     notification: /notification
+
+logging:
+  config: classpath:log4j2-spring.xml

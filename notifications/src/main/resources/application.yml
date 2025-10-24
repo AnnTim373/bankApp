@@ -37,7 +37,9 @@ spring:
 topic:
   notification: notification
 
-logging.level.org.apache.kafka.clients: ERROR
+logging:
+  level.org.apache.kafka.clients: ERROR
+  config: classpath:log4j2-spring.xml
 
 # Spring Boot Actuator endpoints
 management:

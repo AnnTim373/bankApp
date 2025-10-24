@@ -47,7 +47,9 @@ topic:
   notification: notification
   rates: rates
 
-logging.level.org.apache.kafka.clients.NetworkClient: ERROR
+logging:
+  level.org.apache.kafka.clients.NetworkClient: ERROR
+  config: classpath:log4j2-spring.xml
 
 # Spring Boot Actuator endpoints
 management:
