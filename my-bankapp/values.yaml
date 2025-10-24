@@ -6,7 +6,7 @@ global:
 accounts:
   replicaCount: 1
   image:
-    repository: accounts
+    repository: accounts 
     tag: "latest"
     pullPolicy: IfNotPresent
   service:
@@ -14,9 +14,9 @@ accounts:
     port: 8010
   ingress:
     enabled: true
-    className: "nginx"
+    className: "nginx" 
     hosts:
-      - host: accounts
+      - host: accounts 
         paths:
           - path: /
             pathType: ImplementationSpecific
@@ -32,12 +32,12 @@ accounts:
 front:
   replicaCount: 1
   image:
-    repository: front
+    repository: front 
     tag: "latest"
     pullPolicy: IfNotPresent
   service:
     type: ClusterIP
-    port: 8080
+    port: 8080 
   ingress:
     enabled: true
     className: "nginx"
@@ -59,12 +59,12 @@ front:
 exchange-generator:
   replicaCount: 1
   image:
-    repository: exchange-generator
+    repository: exchange-generator 
     tag: "latest"
     pullPolicy: IfNotPresent
   service:
     type: ClusterIP
-    port: 8020
+    port: 8020 
   ingress:
     enabled: true
     className: "nginx"
@@ -83,7 +83,7 @@ exchange-generator:
 exchange:
   replicaCount: 1
   image:
-    repository: exchange
+    repository: exchange 
     tag: "latest"
     pullPolicy: IfNotPresent
   service:
@@ -91,9 +91,9 @@ exchange:
     port: 8030
   ingress:
     enabled: true
-    className: "nginx"
+    className: "nginx" 
     hosts:
-      - host: exchange
+      - host: exchange 
         paths:
           - path: /
             pathType: ImplementationSpecific
@@ -110,13 +110,13 @@ exchange:
 notification:
   replicaCount: 1
   image:
-    repository: notification
+    repository: notification 
     tag: "latest"
-    pullPolicy: IfNotPresent
+    pullPolicy: IfNotPresent 
     MANAGEMENT_ZIPKIN_TRACING_ENDPOINT: zipkinUrlGlobal
   service:
     type: ClusterIP
-    port: 8060
+    port: 8060 
   ingress:
     enabled: true
     className: "nginx"
@@ -137,11 +137,11 @@ accounts-db:
   auth:
     database: accountsdb
     username: accounts_user
-    password: "changeM3accounts!"
+    password: "changeM3accounts!" 
   primary:
     persistence:
       enabled: true
-      size: 1Gi
+      size: 1Gi 
 
 exchange-db:
   enabled: true
@@ -149,11 +149,11 @@ exchange-db:
   auth:
     database: exchangedb
     username: exchange_user
-    password: "changeM3exchange!"
+    password: "changeM3exchange!" 
   primary:
     persistence:
       enabled: true
-      size: 1Gi
+      size: 1Gi 
 
 keycloak:
   auth:
@@ -209,7 +209,6 @@ prometheus:
   namespaceOverride: monitoring
   crds:
     create: true
-
 
 logstash:
   logstashConfig:

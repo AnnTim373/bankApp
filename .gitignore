@@ -35,3 +35,5 @@ build/
 ### Jenkins ###
 jenkins/.env
 
+### helm ###
+.tgz
